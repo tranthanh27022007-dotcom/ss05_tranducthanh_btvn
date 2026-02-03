@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quan ly sach theo the loai</title>
+  </head>
+  <body>
+    <script>
+      let booksId = [];
+      let booksName = [];
+      let booksCategory = [];
+      let inventoryQuantity = [];
+
+      let n = +prompt("Có bao nhiêu loại sách cần nhập thông tin hôm nay?");
+
+      if (n <= 0) {
+        console.log("Số lượng không hợp lệ!");
+      } else {
+        for (let i = 0; i < n; i++) {
+          let id;
+          let isDuplicate;
+          do {
+            id = prompt("Nhập mã sách thứ " + (i + 1) + ":");
+            isDuplicate = false;
+
+            if (!id) continue;
+
+            for (let j = 0; j < booksId.length; j++) {
+              if (booksId[j] === id) {
+                isDuplicate = true;
+                alert("Mã sách bị trùng, vui lòng nhập lại!");
+                break;
+              }
+            }
+          } while (!id || isDuplicate);
+
+          let name;
+          do {
+            name = prompt("Nhập tên sách thứ " + (i + 1) + ":");
+          } while (!name);
+
+          let category;
+          do {
+            category = prompt(
+              "Nhập thể loại (cách nhau bởi dấu phẩy, ví dụ: Lập trình,JavaScript,Web):",
+            );
+          } while (!category);
+
+          let quantity;
+          do {
+            quantity = +prompt("Nhập số lượng tồn kho:");
+          } while (quantity < 0 || isNaN(quantity));
+
+          booksId.push(id);
+          booksName.push(name);
+          booksCategory.push(category);
+          inventoryQuantity.push(quantity);
+        }
+
+        let lapTrinhCount = 0;
+        for (let i = 0; i < booksCategory.length; i++) {
+          let categoryLower = booksCategory[i].toLowerCase();
+          if (categoryLower.indexOf("lập trình") !== -1) {
+            lapTrinhCount++;
+          }
+        }
+        console.log("Tổng số sách thuộc thể loại 'Lập trình':", lapTrinhCount);
+
+        console.log("Các mã sách thuộc cả hai thể loại JavaScript và Web:");
+        let foundJSWeb = false;
+
+        for (let i = 0; i < booksCategory.length; i++) {
+          let categoryLower = booksCategory[i].toLowerCase();
+          if (
+            categoryLower.indexOf("javascript") !== -1 &&
+            categoryLower.indexOf("web") !== -1
+          ) {
+            console.log(booksId[i]);
+            foundJSWeb = true;
+          }
+        }
+
+        if (!foundJSWeb) {
+          console.log("Không có sách nào thỏa điều kiện");
+        }
+
+        let minQuantity = inventoryQuantity[0];
+        let minIndex = 0;
+
+        for (let i = 1; i < inventoryQuantity.length; i++) {
+          if (inventoryQuantity[i] < minQuantity) {
+            minQuantity = inventoryQuantity[i];
+            minIndex = i;
+          }
+        }
+
+        console.log("Sách có tồn kho thấp nhất:");
+        console.log(
+          "Mã sách:",
+          booksId[minIndex],
+          "| Tên sách:",
+          booksName[minIndex],
+          "| Tồn kho:",
+          inventoryQuantity[minIndex],
+        );
+      }
+    </script>
+  </body>
+</html>

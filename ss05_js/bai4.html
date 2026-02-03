@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quan ly sach hu hong</title>
+  </head>
+  <body>
+    <script>
+      let booksId = [];
+      let booksName = [];
+      let bookStatus = [];
+
+      let n = +prompt(
+        "Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?",
+      );
+
+      if (n <= 0) {
+        console.log("Số lượng không hợp lệ!");
+      } else {
+        for (let i = 0; i < n; i++) {
+          let id;
+          do {
+            id = prompt("Nhập mã sách thứ " + (i + 1) + ":");
+          } while (!id);
+
+          let name;
+          do {
+            name = prompt("Nhập tên sách thứ " + (i + 1) + ":");
+          } while (!name);
+
+          let statusChoice;
+          do {
+            statusChoice = +prompt(
+              "Nhập tình trạng ban đầu:\n1. Hỏng nhẹ\n2. Hỏng nặng\n3. Cần sửa gấp",
+            );
+          } while (statusChoice < 1 || statusChoice > 3);
+
+          let status = "";
+          if (statusChoice === 1) status = "Hỏng nhẹ";
+          if (statusChoice === 2) status = "Hỏng nặng";
+          if (statusChoice === 3) status = "Cần sửa gấp";
+
+          booksId.push(id);
+          booksName.push(name);
+          bookStatus.push(status);
+        }
+
+        console.log(" Danh sách ban đầu:");
+        for (let i = 0; i < booksId.length; i++) {
+          console.log(
+            `${i + 1}- ${booksId[i]} | ${booksName[i]} | ${bookStatus[i]}`,
+          );
+        }
+
+        while (true) {
+          let choice = +prompt(
+            "Bạn muốn làm gì?\n1. Sửa tình trạng sách\n2. Loại bỏ sách\n0. Kết thúc và in báo cáo",
+          );
+
+          if (choice === 0) break;
+
+          if (choice === 1) {
+            let idEdit = prompt("Nhập mã sách cần sửa:");
+            let found = false;
+
+            for (let i = 0; i < booksId.length; i++) {
+              if (booksId[i] === idEdit) {
+                let newChoice;
+                do {
+                  newChoice = +prompt(
+                    "Chọn tình trạng mới:\n1. Hỏng nhẹ\n2. Hỏng nặng\n3. Cần sửa gấp\n4. Đã sửa xong\n5. Loại bỏ",
+                  );
+                } while (newChoice < 1 || newChoice > 5);
+
+                if (newChoice === 1) bookStatus[i] = "Hỏng nhẹ";
+                if (newChoice === 2) bookStatus[i] = "Hỏng nặng";
+                if (newChoice === 3) bookStatus[i] = "Cần sửa gấp";
+                if (newChoice === 4) bookStatus[i] = "Đã sửa xong";
+                if (newChoice === 5) bookStatus[i] = "Loại bỏ";
+
+                found = true;
+                break;
+              }
+            }
+
+            if (!found) {
+              console.log(" Không tìm thấy mã sách!");
+            }
+          }
+
+          if (choice === 2) {
+            let idDelete = prompt("Nhập mã sách cần xóa:");
+            let index = -1;
+
+            for (let i = 0; i < booksId.length; i++) {
+              if (booksId[i] === idDelete) {
+                index = i;
+                break;
+              }
+            }
+
+            if (index !== -1) {
+              booksId.splice(index, 1);
+              booksName.splice(index, 1);
+              bookStatus.splice(index, 1);
+              console.log(" Đã xóa sách");
+            } else {
+              console.log(" Không tìm thấy mã sách!");
+            }
+          }
+
+          console.log(" Danh sách hiện tại:");
+          if (booksId.length === 0) {
+            console.log("Danh sách trống");
+          } else {
+            for (let i = 0; i < booksId.length; i++) {
+              console.log(
+                `${i + 1}- ${booksId[i]} | ${booksName[i]} | ${bookStatus[i]}`,
+              );
+            }
+          }
+        }
+
+        let fixedCount = 0;
+        let removedCount = 0;
+
+        for (let i = 0; i < bookStatus.length; i++) {
+          if (bookStatus[i] === "Đã sửa xong") fixedCount++;
+          if (bookStatus[i] === "Loại bỏ") removedCount++;
+        }
+
+        console.log(" BÁO CÁO CUỐI");
+        console.log("Tổng số sách còn lại:", booksId.length);
+        console.log("Số sách đã sửa xong:", fixedCount);
+        console.log("Số sách loại bỏ:", removedCount);
+
+        console.log("📚 Danh sách sách còn lại:");
+        if (booksId.length === 0) {
+          console.log("Không còn sách nào");
+        } else {
+          for (let i = 0; i < booksId.length; i++) {
+            console.log(
+              `${i + 1}- ${booksId[i]} | ${booksName[i]} | ${bookStatus[i]}`,
+            );
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

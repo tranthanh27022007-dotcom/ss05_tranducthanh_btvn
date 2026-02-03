@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let returnedBooks = [];
+      let bookNumber = +prompt("Hôm nay có bao nhiêu cuốn sách bị trả muộn? ");
+
+      if (bookNumber <= 0) {
+        console.log("Vui lòng nhập lại số sách!");
+      } else {
+        for (let i = 0; i < bookNumber; i++) {
+          let bookName = prompt("Tên cuốn sách thứ " + (i + 1) + ":");
+          returnedBooks.push(bookName);
+        }
+
+        console.log("Tổng số sách bị trả muộn:", returnedBooks.length);
+
+        console.log("Danh sách sách bị trả muộn:");
+        for (let i = 0; i < returnedBooks.length; i++) {
+          console.log(`${i + 1}- ${returnedBooks[i]}`);
+        }
+
+        let longNameCount = 0;
+        for (let i = 0; i < returnedBooks.length; i++) {
+          if (returnedBooks[i].length > 20) {
+            longNameCount++;
+          }
+        }
+
+        console.log("Số sách có tên dài hơn 20 ký tự:", longNameCount);
+      }
+    </script>
+  </body>
+</html>
